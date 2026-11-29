@@ -6,179 +6,293 @@ from jugador import crear_mago
 
 
 def iniciar_aplicacion():
+    # -----------------------------------------
+    # 1. CONFIGURACIÓN DE LA VENTANA
+    # -----------------------------------------
+
     ventana = tk.Tk()
-    ventana.title("La aventura de Aldric")
+    ventana.title("Las Crónicas de Aldric")
     ventana.geometry("850x600")
-    ventana.resizable(False, False)
+    ventana.minsize(750, 550)
+    ventana.configure(bg="#101C2C")
 
-    # Colores de la interfaz
-    fondo = "#eef2f7"
-    panel = "#ffffff"
-    texto = "#243247"
+    # Paleta de colores
+    fondo = "#101C2C"
+    panel = "#1B2B40"
+    dorado = "#D6B36A"
+    blanco = "#F4F0E6"
+    secundario = "#B7C4D3"
 
-    ventana.configure(bg=fondo)
+    # -----------------------------------------
+    # 2. ESTILOS DE LA APLICACIÓN
+    # -----------------------------------------
 
-    # Pantalla inicial
-    inicio = tk.Frame(ventana, bg=fondo, padx=30, pady=30)
+    estilo = ttk.Style()
+    estilo.theme_use("clam")
+
+    estilo.configure(
+        "Vida.Horizontal.TProgressbar",
+        troughcolor="#34465C",
+        background="#65B889",
+        thickness=18
+    )
+
+    # -----------------------------------------
+    # 3. PANTALLA PRINCIPAL DEL JUEGO
+    # -----------------------------------------
+
+    inicio = tk.Frame(ventana, bg=fondo)
     inicio.pack(fill="both", expand=True)
 
-    tk.Label(
+    encabezado = tk.Label(
         inicio,
-        text="La aventura del mago",
-        font=("Arial", 25, "bold"),
-        bg=fondo,
-        fg=texto
-    ).pack(pady=20)
+        text="✦  UNA AVENTURA COMIENZA  ✦",
+        font=("Georgia", 11),
+        fg=dorado,
+        bg=fondo
+    )
+    encabezado.pack(pady=(55, 18))
 
-    tk.Label(
+    titulo = tk.Label(
         inicio,
-        text="Escribe el nombre de tu personaje",
-        font=("Arial", 12),
+        text="LAS CRÓNICAS\nDE ALDRIC",
+        font=("Georgia", 34, "bold"),
+        fg=blanco,
         bg=fondo,
-        fg=texto
-    ).pack(pady=10)
-
-    entrada_nombre = tk.Entry(
-        inicio,
-        font=("Arial", 14),
         justify="center"
     )
-    entrada_nombre.pack(pady=10)
+    titulo.pack(pady=10)
+
+    separador = tk.Frame(
+        inicio,
+        bg=dorado,
+        height=2,
+        width=230
+    )
+    separador.pack(pady=18)
+
+    subtitulo = tk.Label(
+        inicio,
+        text="El destino de un reino está por cambiar...",
+        font=("Georgia", 12, "italic"),
+        fg=secundario,
+        bg=fondo
+    )
+    subtitulo.pack(pady=8)
+
+    # Tarjeta para introducir el nombre
+    tarjeta = tk.Frame(
+        inicio,
+        bg=panel,
+        padx=35,
+        pady=25,
+        highlightbackground="#43536A",
+        highlightthickness=1
+    )
+    tarjeta.pack(pady=30)
+
+    etiqueta_nombre = tk.Label(
+        tarjeta,
+        text="¿Cómo se llamará el mago?",
+        font=("Georgia", 13, "bold"),
+        fg=blanco,
+        bg=panel
+    )
+    etiqueta_nombre.pack(pady=(0, 15))
+
+    entrada_nombre = tk.Entry(
+        tarjeta,
+        font=("Arial", 13),
+        justify="center",
+        width=25,
+        bg="#F4F0E6",
+        fg="#18283A",
+        relief="flat",
+        insertbackground="#18283A"
+    )
+    entrada_nombre.pack(ipady=8, padx=10)
     entrada_nombre.insert(0, "Aldric")
 
+    # -----------------------------------------
+    # 4. FUNCIÓN PARA INICIAR LA AVENTURA
+    # -----------------------------------------
+
     def comenzar():
-        nombre = entrada_nombre.get().strip() or "Aldric"
+        nombre = entrada_nombre.get().strip()
+
+        if not nombre:
+            nombre = "Aldric"
 
         jugador = crear_mago(nombre)
 
         inicio.destroy()
+
         mostrar_partida(jugador)
 
-    tk.Button(
+    boton_comenzar = tk.Button(
         inicio,
-        text="Comenzar aventura",
-        font=("Arial", 12, "bold"),
-        command=comenzar
-    ).pack(pady=20)
+        text="✦  COMENZAR AVENTURA  ✦",
+        command=comenzar,
+        font=("Georgia", 12, "bold"),
+        bg=dorado,
+        fg="#18283A",
+        activebackground="#E8CA8C",
+        activeforeground="#18283A",
+        relief="flat",
+        cursor="hand2",
+        padx=25,
+        pady=13
+    )
+    boton_comenzar.pack(pady=12)
 
-    # Pantalla principal del juego
+    pie = tk.Label(
+        inicio,
+        text="La magia despierta en quienes se atreven a explorar.",
+        font=("Georgia", 9, "italic"),
+        fg=secundario,
+        bg=fondo
+    )
+    pie.pack(side="bottom", pady=25)
+
+    # -----------------------------------------
+    # 5. PANTALLA DEL PERSONAJE E INVENTARIO
+    # -----------------------------------------
+
     def mostrar_partida(jugador):
 
-        pantalla = tk.Frame(ventana, bg=fondo, padx=20, pady=20)
-        pantalla.pack(fill="both", expand=True)
+        pantalla = tk.Frame(ventana, bg=fondo)
+        pantalla.pack(fill="both", expand=True, padx=30, pady=25)
 
-        # Encabezado
-        tk.Label(
+        titulo_juego = tk.Label(
             pantalla,
-            text="LA AVENTURA COMIENZA",
-            font=("Arial", 22, "bold"),
-            bg=fondo,
-            fg=texto
-        ).pack(pady=(0, 15))
-
-        # Distribución principal
-        contenido = tk.Frame(pantalla, bg=fondo)
-        contenido.pack(fill="both", expand=True)
+            text="LAS CRÓNICAS DE ALDRIC",
+            font=("Georgia", 23, "bold"),
+            fg=dorado,
+            bg=fondo
+        )
+        titulo_juego.pack(pady=(5, 20))
 
         # Panel del personaje
-        personaje = tk.LabelFrame(
-            contenido,
-            text="Personaje",
-            font=("Arial", 12, "bold"),
+        panel_personaje = tk.LabelFrame(
+            pantalla,
+            text=" PERSONAJE ",
+            font=("Georgia", 11, "bold"),
+            fg=dorado,
             bg=panel,
-            fg=texto,
-            padx=15,
+            padx=20,
             pady=15
         )
-        personaje.pack(side="left", fill="y", padx=(0, 10))
+        panel_personaje.pack(fill="x", pady=10)
 
-        tk.Label(
-            personaje,
-            text=jugador.nombre,
-            font=("Arial", 17, "bold"),
-            bg=panel,
-            fg=texto
-        ).pack(pady=5)
+        nombre_personaje = tk.Label(
+            panel_personaje,
+            text=f"Nombre: {jugador.nombre}",
+            font=("Arial", 13, "bold"),
+            fg=blanco,
+            bg=panel
+        )
+        nombre_personaje.pack(anchor="w", pady=5)
 
-        tk.Label(
-            personaje,
-            text=jugador.clase,
+        clase_personaje = tk.Label(
+            panel_personaje,
+            text=f"Clase: {jugador.clase}",
             font=("Arial", 11),
-            bg=panel,
-            fg=texto
-        ).pack(pady=5)
+            fg=secundario,
+            bg=panel
+        )
+        clase_personaje.pack(anchor="w", pady=5)
 
-        tk.Label(
-            personaje,
-            text="Puntos de vida",
-            font=("Arial", 10, "bold"),
-            bg=panel,
-            fg=texto
-        ).pack(pady=(20, 5))
+        etiqueta_vida = tk.Label(
+            panel_personaje,
+            text=f"Vida: {jugador.vida} / {jugador.vida_maxima}",
+            font=("Arial", 11, "bold"),
+            fg=blanco,
+            bg=panel
+        )
+        etiqueta_vida.pack(anchor="w", pady=(10, 5))
 
         barra_vida = ttk.Progressbar(
-            personaje,
-            length=180,
+            panel_personaje,
+            style="Vida.Horizontal.TProgressbar",
             maximum=jugador.vida_maxima,
             value=jugador.vida
         )
-        barra_vida.pack(pady=5)
-
-        etiqueta_vida = tk.Label(
-            personaje,
-            text=f"{jugador.vida}/{jugador.vida_maxima}",
-            font=("Arial", 11, "bold"),
-            bg=panel,
-            fg=texto
-        )
-        etiqueta_vida.pack()
+        barra_vida.pack(fill="x", pady=5)
 
         # Panel del inventario
-        inventario = tk.LabelFrame(
-            contenido,
-            text="Mochila",
-            font=("Arial", 12, "bold"),
-            bg=panel,
-            fg=texto,
-            padx=15,
-            pady=15
-        )
-        inventario.pack(side="left", fill="both", expand=True)
-
-        for item in jugador.inventario.items():
-            tk.Label(
-                inventario,
-                text=f"• {item.nombre}",
-                font=("Arial", 11, "bold"),
-                bg=panel,
-                fg=texto,
-                anchor="w"
-            ).pack(fill="x", pady=5)
-
-        # Panel de narración
-        narracion = tk.LabelFrame(
+        panel_inventario = tk.LabelFrame(
             pantalla,
-            text="Historia",
-            font=("Arial", 12, "bold"),
+            text=" INVENTARIO ",
+            font=("Georgia", 11, "bold"),
+            fg=dorado,
             bg=panel,
-            fg=texto,
-            padx=15,
+            padx=20,
             pady=15
         )
-        narracion.pack(fill="x", pady=(15, 0))
+        panel_inventario.pack(fill="x", pady=10)
+
+        objetos = jugador.inventario.items()
+
+        if objetos:
+            for item in objetos:
+                etiqueta_item = tk.Label(
+                    panel_inventario,
+                    text=f"✦  {item.nombre}",
+                    font=("Arial", 11),
+                    fg=blanco,
+                    bg=panel
+                )
+                etiqueta_item.pack(anchor="w", pady=3)
+        else:
+            tk.Label(
+                panel_inventario,
+                text="El inventario está vacío.",
+                font=("Arial", 11),
+                fg=secundario,
+                bg=panel
+            ).pack(anchor="w")
+
+        # Panel de bienvenida
+        panel_historia = tk.Frame(
+            pantalla,
+            bg="#24364D",
+            padx=20,
+            pady=18
+        )
+        panel_historia.pack(fill="both", expand=True, pady=10)
 
         tk.Label(
-            narracion,
+            panel_historia,
+            text="Tu historia está por comenzar",
+            font=("Georgia", 15, "bold"),
+            fg=dorado,
+            bg="#24364D"
+        ).pack(pady=8)
+
+        tk.Label(
+            panel_historia,
             text=(
-                f"{jugador.nombre}, tu aventura está por comenzar.\n\n"
-                "Frente a ti se extiende un sendero cubierto de niebla. "
-                "A lo lejos, algo parece brillar entre los árboles."
+                "El reino necesita un héroe.\n"
+                "Prepara tu equipo, reúne valor y descubre "
+                "los secretos que esperan en el camino."
             ),
             font=("Arial", 11),
-            bg=panel,
-            fg=texto,
-            justify="left",
-            wraplength=700
-        ).pack(anchor="w")
+            fg=blanco,
+            bg="#24364D",
+            justify="center",
+            wraplength=650
+        ).pack(pady=10)
+
+    # -----------------------------------------
+    # 6. INICIAR EL BUCLE DE LA VENTANA
+    # -----------------------------------------
 
     ventana.mainloop()
+
+
+# -----------------------------------------
+# PUNTO DE ENTRADA
+# -----------------------------------------
+
+if __name__ == "__main__":
+    iniciar_aplicacion()
